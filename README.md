@@ -5,18 +5,7 @@
 ターン制ではなく同一タイムライン上で「聴く・見る・考える・話す」を同時に処理するため、相槌（バックチャネル）や自然な割り込み（バージイン）、バックグラウンドでの Google 検索グラウンディングを途切れずに楽しめます。
 
 ## デモ動画
-
-<p align="center">
-  <a href="./demo.mp4">
-    <img src="./static/images/char-mouth-open.png" alt="AI Idol KANON デモ動画" width="320" />
-  </a>
-</p>
-
-
-
 https://github.com/user-attachments/assets/be4a9fba-c71c-40a0-ab02-c5e12a22aabe
-
-
 
 ## 主な機能
 
