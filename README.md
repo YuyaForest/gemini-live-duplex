@@ -12,7 +12,11 @@
   </a>
 </p>
 
-[▶ デモ動画（demo.mp4）を再生](./demo.mp4)
+
+
+https://github.com/user-attachments/assets/be4a9fba-c71c-40a0-ab02-c5e12a22aabe
+
+
 
 ## 主な機能
 
