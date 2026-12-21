@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#131416">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>AI Idol KANON — Gemini Live Duplex 1</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="chat-container">
+        <header class="chat-header">
+            <h1>AI Idol KANON</h1>
+            <span class="model-badge">Gemini Live Duplex 1 · Full-Duplex</span>
+        </header>
+
+        <div class="character-viewer">
+            <div id="character-ring" class="character-ring">
+                <img id="character-image" src="/static/images/char-mouth-closed.png" alt="AI Idol KANON">
+            </div>
+            <video id="local-camera-preview" class="camera-preview hidden" autoplay muted playsinline></video>
+        </div>
+
+        <section id="captions-area" class="captions-area" aria-live="polite">
+            <p id="status" class="status-placeholder">
+                「ライブ開始」を押して、プロデューサーさんからカノンに話しかけてください！
+            </p>
+            <div id="rolling-captions" class="rolling-captions hidden"></div>
+        </section>
+
+        <div id="live-bar" class="live-bar hidden" aria-live="polite">
+            <span id="live-dot" class="live-dot"></span>
+            <div class="mic-meter" title="マイク入力レベル">
+                <div id="mic-meter-fill" class="mic-meter-fill"></div>
+            </div>
+            <span id="live-state-text">接続準備中...</span>
+            <span id="live-hint" class="live-hint">割り込み・相槌OK</span>
+        </div>
+
+        <footer class="chat-input-area">
+            <select id="voice-select" title="カノンの声（標準プリビルト音声）" aria-label="音声の選択"></select>
+
+            <button id="call-button" type="button" class="call-button" title="Gemini Live Duplex 1 ライブチャット開始/終了">
+                <svg id="call-icon-mic" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20px" height="20px">
+                    <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+                </svg>
+                <span id="call-button-label">ライブ開始</span>
+            </button>
+
+            <button id="mute-button" type="button" class="icon-button" disabled title="マイクミュート切替" aria-label="マイクミュート切替">
+                <svg id="mute-icon-on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22px" height="22px">
+                    <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 1 0-2 0 5 5 0 0 0 4 4.9V19H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-3.1A5 5 0 0 0 17 11z"/>
+                </svg>
+                <svg id="mute-icon-off" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22px" height="22px">
+                    <path d="M19 11h-1.7c0 .74-.16 1.43-.43 2.05l1.23 1.23c.56-.98.9-2.09.9-3.28zm-4.02.17c0-.06.02-.11.02-.17V5c0-1.66-1.34-3-3-3S9 3.34 9 5v.18l5.98 5.99zM4.27 3L3 4.27l6.01 6.01V11c0 1.66 1.33 3 2.99 3 .22 0 .44-.03.65-.08l1.66 1.66c-.71.33-1.5.52-2.31.52-2.76 0-5.3-2.1-5.3-5.1H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c.91-.13 1.77-.45 2.54-.9L19.73 21 21 19.73 4.27 3z"/>
+                </svg>
+            </button>
+
+            <button id="camera-button" type="button" class="icon-button" disabled title="カメラ映像ON/OFF (1 FPS)" aria-label="カメラ映像のON/OFF">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="22px" height="22px">
+                    <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                </svg>
+            </button>
+        </footer>
+    </div>
+
+    <audio id="remote-audio" autoplay playsinline></audio>
+    <script src="/static/app.js"></script>
+</body>
+</html>
