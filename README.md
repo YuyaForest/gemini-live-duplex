@@ -1,3 +1,5 @@
+
+
 # AI Idol KANON — Gemini Live Duplex 1 ライブチャット Web アプリ
 
 **Gemini Live Duplex 1 (`gemini-live-duplex-1`)** の Live Interactions API（`v1beta` / WebRTC）を使い、「AIアイドル カノン」とリアルタイムにフルデュプレックス会話ができるWeb アプリです。ユーザーの声に合わせてカノンの表情が変わり、カノン自身の声に合わせて口が動きます。
