@@ -33,5 +33,15 @@ models/
 redeploy.ps1
 undeploy.ps1
 
-# Live2D source / build workspace (generated bundle is static/kanon.js)
-live2d/
+# Live2D source / build workspace (keep only 05_full_rig and minimal build.py inputs)
+live2d/*
+!live2d/05_full_rig/
+!live2d/01_base_character/
+live2d/01_base_character/*
+!live2d/01_base_character/char_transparent.png
+!live2d/04_head_rig_prototype/
+live2d/04_head_rig_prototype/*
+!live2d/04_head_rig_prototype/head_editor_v2.html
+!live2d/04_head_rig_prototype/head_layers_512/
+live2d/04_head_rig_prototype/head_layers_512/*
+!live2d/04_head_rig_prototype/head_layers_512/head_base_512.png

@@ -1,0 +1,26 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AIアイドルKANON ｜ モーションスタジオ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5f7;color:#332435;font:14px "Yu Gothic UI",sans-serif;--rose:#bc416b}button,select{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #e6dce3;padding:9px 14px;border-radius:10px;font-weight:600}button:hover,button.on{background:#fff0f5;color:var(--rose);border-color:#e48aa9}header,.line,nav,.bar,footer{display:flex;gap:9px;align-items:center}header{background:white;border-bottom:1px solid #eadfe5;padding:12px 24px}strong{font-size:19px;letter-spacing:.04em}header i{background:#be456f;font:24px serif;color:white;border-radius:12px;padding:6px 10px}small{color:#917b8c;letter-spacing:.09em;font-size:11px}.sp{flex:1}button.primary{background:var(--rose);color:white;border:none}
+main{display:grid;grid-template-columns:minmax(0,1fr) 376px;height:calc(100dvh - 68px);padding:16px;gap:16px}
+#stage{position:relative;overflow:hidden;border-radius:19px;background:radial-gradient(ellipse at 50% 58%,#f2c2d9 0%,#b27c9e 32%,#523450 63%,#241a32 100%);isolation:isolate}
+#stage:before{content:"";position:absolute;inset:0;background:linear-gradient(68deg,transparent 28%,#ffe6f526 37%,transparent 41%),linear-gradient(-68deg,transparent 28%,#ffe6f526 37%,transparent 41%);z-index:-1}
+#stage.plain{background:#fafafa}#stage.green{background:#18bf77}#stage:not(.live) .stars,#stage:not(.live):before,#stage:not(.live) .floor{display:none}
+.floor{position:absolute;bottom:2%;left:10%;width:80%;height:10%;border-radius:50%;border:2px solid #fbd1e6;background:#ffdfef50;box-shadow:0 0 36px #ffb5db,0 12px 0 #43284780;z-index:-1}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:-1;color:#fff1f7}
+canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.bar{position:absolute;top:14px;left:14px;right:14px;color:white;pointer-events:none}.bar>*{pointer-events:auto}.bar span,.bar button,.bar select{border:1px solid #ffffff40;background:#291d34ba;padding:7px 12px;border-radius:18px;color:#fff;font-size:12px}.bar option{color:black}.bar b{color:#ff99bb}
+aside,footer{background:white;border:1px solid #ebdfe6;border-radius:18px;padding:16px}
+aside{overflow:auto;grid-row:1/3;grid-column:2}main{grid-template-rows:minmax(0,1fr) auto}footer{flex-wrap:wrap;padding:12px}footer button{flex:1;white-space:nowrap}
+nav{border-radius:11px;background:#f5eff3;padding:4px;gap:0}nav button{flex:1;border:none;background:none}nav button.on{background:white;box-shadow:0 2px 6px #6b204315}
+h3{font-size:14px;margin:20px 0 10px}label{display:flex;align-items:center;gap:6px;padding:6px 0;font-size:13px}label span{width:94px}input[type=range]{width:40px;flex:1;accent-color:var(--rose)}output{width:35px;text-align:right;color:#96526e;font-variant-numeric:tabular-nums}input{accent-color:var(--rose)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.grid button{font-size:13px;padding:9px 3px}.line button{flex:1}.hint{font-size:12px;line-height:1.7;color:#806f80}hr{border:none;border-top:1px solid #eee4eb;margin:16px 0}
+@media(max-width:850px){main{display:flex;flex-direction:column;height:auto;padding:8px;gap:8px}#stage{height:64vh}header{padding:8px;flex-wrap:wrap}header small{display:none}footer button{padding:8px}aside{overflow:visible}.bar{top:6px;left:6px;right:6px}.bar span{display:none}strong{font-size:16px}}
+</style>
+<header><i>✦</i><strong>AIアイドルKANON</strong><small>MOTION STUDIO</small><div class="sp"></div><button id="reset">初期化</button><button id="save" class="primary">透過PNG保存</button></header>
+<main><div id="stage" class="live"><div class="stars"></div><div class="floor"></div><canvas id="view"></canvas><div class="bar"><span><b>●</b>　頭部リグ 03</span><div class="sp"></div><button id="zoom">上半身</button><select id="bg"><option value="live">ステージ</option><option value="plain">白背景</option><option value="green">グリーン</option></select></div></div>
+<aside><nav id="tabs"></nav><div id="panel"></div></aside>
+<footer><button id="pause" class="primary">Ⅱ 停止</button></footer></main>
+<script>
+/*ENGINE*/
+const parts=/*PARTS*/
+/*RIG*/
+</script></html>
