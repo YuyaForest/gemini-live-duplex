@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements.txt
+!app.py
+!templates/
+!templates/index.html
+!static/
+!static/app.js
+!static/kanon.js
+!static/kanon-expression.js
+!static/kanon-mic.js
+!static/style.css
+!static/images/
+!static/images/char-mouth-closed.png
+!static/images/char-mouth-open.png
+!.dockerignore

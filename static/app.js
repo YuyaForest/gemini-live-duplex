@@ -162,6 +162,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // === WebRTC & 音声解析（リップシンク・マイクメーター）状態 ===
     let callState = 'idle'; // 'idle' | 'connecting' | 'active'
+    const expression = new KanonExpression();
+    let expressionTicket = null;
     let isMuted = false;
     let isCameraOn = false;
     let isReconnecting = false;
@@ -184,17 +186,42 @@ document.addEventListener('DOMContentLoaded', () => {
     let rafId = null;
 
     // リップシンク制御用状態
-    let mouthIsOpen = false;
-    let lastVoiceActiveMs = 0;
-    let lastToggleMs = 0;
+    let opening = 0;
+    let lastSample = 0;
+    let lastVoiceActiveMs = -Infinity;
+    let fallbackOpen = false;
 
-    function setMouthOpen(open) {
-        if (mouthIsOpen === open) return;
-        mouthIsOpen = open;
-        characterImage.src = open ? OPEN_MOUTH_IMG : CLOSED_MOUTH_IMG;
+    function displayMouth(value) {
+        if (window.kanonAvatar) {
+            window.kanonAvatar.setMouth(value);
+        } else if (fallbackOpen !== (value > 0.24)) {
+            fallbackOpen = value > 0.24;
+            characterImage.src = fallbackOpen ? OPEN_MOUTH_IMG : CLOSED_MOUTH_IMG;
+        }
+    }
+
+    function resetMouth() {
+        opening = lastSample = 0;
+        lastVoiceActiveMs = -Infinity;
+        displayMouth(0);
+        setSpeakingGlow(false);
+    }
+
+    function followRemoteVoice(rms, now) {
+        const dt = lastSample ? Math.min(100, now - lastSample) : 16;
+        lastSample = now;
+        // Suppress background noise, compress strong syllables and release gently.
+        const target = Math.min(1, Math.sqrt(Math.max(0, rms - 0.008) / 0.12));
+        if (target > 0) lastVoiceActiveMs = now;
+        const speaking = now - lastVoiceActiveMs < 150;
+        const tau = target > opening ? 24 : 55;
+        opening = speaking ? opening + (target - opening) * (1 - Math.exp(-dt / tau)) : 0;
+        displayMouth(opening);
+        setSpeakingGlow(speaking);
     }
 
     function setSpeakingGlow(speaking) {
+        expression.remoteSpeaking(speaking);
         characterRing.classList.toggle('speaking', speaking);
     }
 
@@ -215,8 +242,7 @@ document.addEventListener('DOMContentLoaded', () => {
             muteIconOff.classList.add('hidden');
             liveBar.classList.add('hidden');
             micMeterFill.style.width = '0%';
-            setMouthOpen(false);
-            setSpeakingGlow(false);
+            resetMouth();
             return;
         }
 
@@ -294,10 +320,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const micBuf = new Float32Array(256);
         const remoteBuf = new Float32Array(512);
 
-        const VOICE_OPEN_RMS = 0.016;
-        const VOICE_SILENCE_HOLD_MS = 140;
-        const LIP_TOGGLE_MIN_MS = 95;
-
         const tick = () => {
             rafId = requestAnimationFrame(tick);
             const now = performance.now();
@@ -312,32 +334,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             // 2) カノン音声（WebRTCリモートトラック）によるリアルタイム口パク
-            if (remoteAnalyser) {
-                const rms = computeRms(remoteAnalyser, remoteBuf);
-                if (rms > VOICE_OPEN_RMS) {
-                    lastVoiceActiveMs = now;
-                    setSpeakingGlow(true);
-                    // 発話中は自然なリズムで口を開閉（強い音節では開く）
-                    if (now - lastToggleMs >= LIP_TOGGLE_MIN_MS) {
-                        if (rms > 0.045) {
-                            setMouthOpen(!mouthIsOpen || true);
-                            // 連続発話でも単調にならないよう周期的に閉じる瞬間を作る
-                            if (now - lastToggleMs >= 165) {
-                                setMouthOpen(!mouthIsOpen);
-                                lastToggleMs = now;
-                            }
-                        } else {
-                            setMouthOpen(!mouthIsOpen);
-                            lastToggleMs = now;
-                        }
-                    }
-                } else if (now - lastVoiceActiveMs > VOICE_SILENCE_HOLD_MS) {
-                    setMouthOpen(false);
-                    setSpeakingGlow(false);
-                }
-            } else {
-                setMouthOpen(false);
-                setSpeakingGlow(false);
+            if (remoteAnalyser && !remoteAudio.paused && !remoteAudio.muted && remoteAudio.volume > 0) {
+                followRemoteVoice(computeRms(remoteAnalyser, remoteBuf), now);
+            } else if (lastSample) {
+                resetMouth();
             }
         };
 
@@ -359,8 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         micAnalyser = null;
         remoteAnalyser = null;
-        setMouthOpen(false);
-        setSpeakingGlow(false);
+        resetMouth();
     }
 
     // === カメラ（1 FPS JPEG over "events" DataChannel） ===
@@ -458,6 +457,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function teardownPeerConnection() {
+        expression.stop();
         if (remoteSourceNode) {
             try { remoteSourceNode.disconnect(); } catch (_) {}
             remoteSourceNode = null;
@@ -479,8 +479,7 @@ document.addEventListener('DOMContentLoaded', () => {
             pc = null;
         }
         remoteAudio.srcObject = null;
-        setMouthOpen(false);
-        setSpeakingGlow(false);
+        resetMouth();
     }
 
     function handleServerEvent(event) {
@@ -532,8 +531,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // リモート音声トラック受信（カノンの声）
         peer.ontrack = (event) => {
-            const [remoteStream] = event.streams;
-            if (!remoteStream) return;
+            if (peer !== pc || event.track.kind !== 'audio') return;
+            const remoteStream = event.streams[0] || new MediaStream([event.track]);
+            resetMouth();
             remoteAudio.srcObject = remoteStream;
             const playPromise = remoteAudio.play();
             if (playPromise && typeof playPromise.catch === 'function') {
@@ -616,6 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             teardownPeerConnection();
             await connectWebRtcLeg();
+            if (!isMuted && micSourceNode) expression.start(micSourceNode, expressionTicket);
         } catch (err) {
             console.error('Reconnection failed:', err);
             isReconnecting = false;
@@ -684,8 +685,10 @@ document.addEventListener('DOMContentLoaded', () => {
             const sessionData = await sessionRes.json();
             interactionId = sessionData.interactionId;
             authToken = sessionData.authToken;
+            expressionTicket = sessionData.expressionTicket;
 
             await connectWebRtcLeg();
+            if (!isMuted && micSourceNode) expression.start(micSourceNode, expressionTicket);
             setUiState('active', 'ライブ接続中 — 話しかけてください');
         } catch (err) {
             console.error('Failed to start Duplex call:', err);
@@ -696,6 +699,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     async function stopCall({ sendComplete = true, keepStatus = false } = {}) {
+        expressionTicket = null;
+        expression.stop();
         const prevInteractionId = interactionId;
         const prevAuthToken = authToken;
         interactionId = null;
@@ -749,6 +754,8 @@ document.addEventListener('DOMContentLoaded', () => {
     muteButton.addEventListener('click', () => {
         if (callState !== 'active' || !micStream) return;
         isMuted = !isMuted;
+        if (isMuted) expression.stop();
+        else expression.start(micSourceNode, expressionTicket);
         // Soft-mute: RTP 無音を流し続けて WebRTC 再ネゴシエーションを避ける
         for (const track of micStream.getAudioTracks()) {
             track.enabled = !isMuted;

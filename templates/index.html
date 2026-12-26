@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#131416">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <title>AI Idol KANON — Gemini Live Duplex 1</title>
+    <title>AIアイドルKANON — Gemini Live Duplex 1</title>
     <link rel="stylesheet" href="/static/style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +15,13 @@
 <body>
     <div class="chat-container">
         <header class="chat-header">
-            <h1>AI Idol KANON</h1>
+            <h1>AIアイドルKANON</h1>
             <span class="model-badge">Gemini Live Duplex 1 · Full-Duplex</span>
         </header>
 
         <div class="character-viewer">
             <div id="character-ring" class="character-ring">
-                <img id="character-image" src="/static/images/char-mouth-closed.png" alt="AI Idol KANON">
+                <img id="character-image" src="/static/images/char-mouth-closed.png" alt="AIアイドルKANON">
             </div>
             <video id="local-camera-preview" class="camera-preview hidden" autoplay muted playsinline></video>
         </div>
@@ -70,6 +70,8 @@
     </div>
 
     <audio id="remote-audio" autoplay playsinline></audio>
+    <script src="/static/kanon-expression.js"></script>
     <script src="/static/app.js"></script>
+    <script async src="/static/kanon.js"></script>
 </body>
 </html>

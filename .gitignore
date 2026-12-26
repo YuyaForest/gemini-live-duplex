@@ -27,4 +27,11 @@ models/
 # Miscellaneous
 .DS_Store
 *.log
-*.sqlite3'
+*.sqlite3
+
+# Local deployment scripts (contain GCP project defaults)
+redeploy.ps1
+undeploy.ps1
+
+# Live2D source / build workspace (generated bundle is static/kanon.js)
+live2d/
