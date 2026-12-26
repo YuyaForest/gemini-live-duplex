@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="./demo.mp4">
-    <img src="./static/images/char-mouth-open.png" alt="AI Idol KANON デモ動画" width="320" />
+    <img src=".live2d/04_head_rig_prototype/head_layers_512/head_base_512.png" alt="AI Idol KANON デモ動画" width="320" />
   </a>
 </p>
 
