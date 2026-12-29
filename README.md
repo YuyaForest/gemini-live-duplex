@@ -1,5 +1,3 @@
-
-
 # AI Idol KANON — Gemini Live Duplex 1 ライブチャット Web アプリ
 
 **Gemini Live Duplex 1 (`gemini-live-duplex-1`)** の Live Interactions API（`v1beta` / WebRTC）を使い、「AIアイドル カノン」とリアルタイムにフルデュプレックス会話ができるWeb アプリです。ユーザーの声に合わせてカノンの表情が変わり、カノン自身の声に合わせて口が動きます。
@@ -10,7 +8,7 @@
 
 <p align="center">
   <a href="./demo.mp4">
-    <img src="./live2d/04_head_rig_prototype/head_layers_512/head_base_512.png" alt="AI Idol KANON デモ動画" width="320" />
+    <img src="./static/images/char-mouth-open.png" alt="AI Idol KANON デモ動画" width="320" />
   </a>
 </p>
 
@@ -44,6 +42,21 @@ gemini-duplex/
 │   └── images/
 │       ├── char-mouth-closed.png   # カノン画像（口閉じ）
 │       └── char-mouth-open.png     # カノン画像（口開き）
+├── live2d/                         # KANON の制作・再生成用ファイル（配信対象外）
+│   ├── 01_base_character/
+│   │   └── char_transparent.png    # 全身パーツの切り出し元
+│   ├── 04_head_rig_prototype/
+│   │   ├── head_editor_v2.html     # 頭部の描画処理
+│   │   └── head_layers_512/
+│   │       └── head_base_512.png   # 頭部のベース画像
+│   └── 05_full_rig/
+│       ├── build.py                # 原画と頭部リグから parts/ と index.html を生成
+│       ├── studio.template         # 全身エディターのひな形
+│       ├── body.js                 # 全身リグの描画処理
+│       ├── parts/                  # 切り出したパーツ画像（PNG）
+│       ├── index.html              # 画像と描画処理を埋め込んだ全身エディター
+│       ├── duplex-runtime.js       # Duplex の音声・表情と描画を連動
+│       └── export_duplex.py        # index.html と duplex-runtime.js から static/kanon.js を生成
 ├── demo.mp4                        # デモ動画
 ├── requirements.txt                # Python 依存パッケージ
 ├── .env.example                    # 環境変数サンプル
@@ -114,7 +127,7 @@ GOOGLE_API_KEY=your_gemini_api_key_here
 
 ## KANON の再生成
 
-プロジェクト直下で Python と Pillow を使い、次の順で実行します。配信には static 配下の生成済みファイルを使います。
+プロジェクト直下で Python と Pillow を使い、次の順で実行します。[build.py](live2d/05_full_rig/build.py) が生成した全身エディターから、[export_duplex.py](live2d/05_full_rig/export_duplex.py) が描画処理と画像を取り出します。配信画面の [templates/index.html](templates/index.html) は、書き出した [static/kanon.js](static/kanon.js) を読み込みます。
 
 ```sh
 python live2d/05_full_rig/build.py
